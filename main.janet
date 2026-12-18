@@ -3,8 +3,6 @@
 # those capabilities when it later fires.
 
 (semantic/register-provider "sh" "treesitter")
-(semantic/register-provider "sh" "lsp")
-
 # ── Major mode ───────────────────────────────────────────────────────────────
 # Auto-activated for .sh/.bash/.zsh buffers by the core extension map on
 # buffer-created.
@@ -16,3 +14,5 @@
             (def width (option/get "sh-indent-width"))
             (option/set-local "tab-width" width)
             (option/set-local "indent-width" width))})
+
+(dofile (string (dyn :magma/plugin-dir) "/intel.janet"))
